@@ -4,243 +4,226 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#102b55">
-<title>Assam Youth Unity</title>
-
+<title>ASSAM YOUTH UNITY</title>
 <style>
 *{box-sizing:border-box}
-body{
-  margin:0;
-  font-family:Arial,sans-serif;
-  background:#f2f5fa;
-  color:#17243a;
-}
-header{
-  background:#102b55;
-  color:white;
-  padding:20px 16px;
-}
-.brand{font-size:23px;font-weight:800}
-.tagline{font-size:12px;color:#c8d8ef;margin-top:5px}
-.container{max-width:650px;margin:auto;padding:15px}
-.welcome{
-  background:linear-gradient(120deg,#123568,#2477ad);
-  color:white;padding:22px;border-radius:16px;
-  margin-bottom:16px;
-}
-.welcome h2{margin:0 0 8px}
-.card{
-  background:white;padding:16px;
-  border-radius:14px;margin-bottom:14px;
-  box-shadow:0 2px 10px #17243a0d;
-}
+body{margin:0;background:#f1f5f9;color:#17243a;font-family:Arial,sans-serif}
+header{background:#102b55;color:white;padding:20px}
+header h2{margin:0}
+header p{margin:7px 0 0;color:#c8d8ef}
+main{max-width:650px;margin:auto;padding:15px}
+.card{background:white;padding:17px;border-radius:13px;margin-bottom:15px;box-shadow:0 2px 8px #00000010}
 h3{margin-top:0}
-select,textarea{
-  width:100%;padding:12px;border:1px solid #dce3ee;
-  border-radius:9px;margin:7px 0;font:inherit;
-}
-textarea{resize:vertical;min-height:85px}
-button{
-  border:0;border-radius:9px;padding:11px 16px;
-  background:#175eaa;color:white;font-weight:bold;
-  cursor:pointer;
-}
-button:active{opacity:.8}
-.post{border-bottom:1px solid #edf0f5;padding:12px 0}
-.post:last-child{border:0}
-.meta{font-size:12px;color:#718096;margin:7px 0}
-.post p{line-height:1.5}
-.actions{display:flex;gap:10px;margin-top:12px}
-.actions button{background:#edf4fc;color:#175eaa}
-.nav{
-  position:sticky;bottom:0;background:white;
-  display:flex;justify-content:space-around;
-  padding:12px 2px;border-top:1px solid #ddd;
-}
-.nav button{background:transparent;color:#43536a;padding:8px}
-.nav button.active{color:#1264b1}
-.section{display:none}
-.section.active{display:block}
-.small{font-size:12px;color:#738095}
-footer{text-align:center;color:#718096;font-size:12px;padding:20px}
+input,textarea,button{width:100%;padding:13px;margin:7px 0;border-radius:8px;border:1px solid #ccd5e1;font-size:15px}
+button{background:#1455a0;color:white;border:0;font-weight:bold}
+button:disabled{opacity:.5}
+.secondary{background:#e5edf8;color:#102b55}
+.post{border-top:1px solid #e5e7eb;padding:13px 0}
+.small{font-size:12px;color:#64748b}
+#message{color:#b42318;font-size:14px}
+.hidden{display:none}
 </style>
 </head>
-
 <body>
-
 <header>
-  <div class="brand">✦ ASSAM YOUTH UNITY</div>
-  <div class="tagline">One Youth. One Voice. One Unity.</div>
+<h2>ASSAM YOUTH UNITY</h2>
+<p>One Youth. One Voice. One Unity.</p>
 </header>
 
-<main class="container">
-
-<section id="home" class="section active">
-  <div class="welcome">
-    <h2>Welcome to Assam Youth Unity!</h2>
-    <p>Ek platform, jahan Assam ke students aur youths ek saath judenge.</p>
-    <b>Unity • Support • Progress</b>
-  </div>
-
-  <div class="card">
-    <h3>Share Your Thoughts</h3>
-    <select id="district">
-      <option value="">Select District</option>
-      <option>Golaghat</option>
-      <option>Jorhat</option>
-      <option>Dibrugarh</option>
-      <option>Kamrup Metropolitan</option>
-      <option>Sivasagar</option>
-      <option>Nagaon</option>
-      <option>Tinsukia</option>
-      <option>Other</option>
-    </select>
-    <textarea id="message" maxlength="500"
-      placeholder="Share a problem, idea or suggestion..."></textarea>
-    <button onclick="addPost()">Publish Post</button>
-    <p class="small">Demo only. Posts are not uploaded to a server.</p>
-  </div>
-
-  <div class="card">
-    <h3>Community Feed</h3>
-    <div id="feed">
-      <div class="post">
-        <b>Student Community</b>
-        <div class="meta">Golaghat • Sample post</div>
-        <p>We need more awareness about scholarships and educational opportunities for students.</p>
-        <div class="actions">
-          <button onclick="likePost(this)">♡ Like</button>
-        </div>
-      </div>
-      <div class="post">
-        <b>Youth Community</b>
-        <div class="meta">Jorhat • Sample post</div>
-        <p>Let's create a positive community where everyone can share ideas and support each other.</p>
-        <div class="actions">
-          <button onclick="likePost(this)">♡ Like</button>
-        </div>
-      </div>
-    </div>
-  </div>
+<main>
+<section class="card" id="authBox">
+<h3>Welcome to Assam Youth Unity</h3>
+<p>Create an account or log in.</p>
+<input id="name" placeholder="Your nickname (for registration)">
+<input id="district" placeholder="Your district (optional)">
+<input id="email" type="email" placeholder="Email address">
+<input id="password" type="password" placeholder="Password (minimum 6 characters)">
+<button id="register">Create Account</button>
+<button id="login" class="secondary">Login</button>
+<p id="message"></p>
 </section>
 
-<section id="districts" class="section">
-  <div class="card">
-    <h3>District Communities</h3>
-    <p>Connect with people from your district.</p>
-    <div id="districtList"></div>
-  </div>
+<section class="card hidden" id="userBox">
+<h3 id="welcome">Welcome!</h3>
+<p>You are part of Assam Youth Unity.</p>
+<button id="logout" class="secondary">Logout</button>
 </section>
 
-<section id="help" class="section">
-  <div class="card">
-    <h3>Help & Support</h3>
-    <p>Have a problem or suggestion? Share it with the community.</p>
-    <p>Our goal is to encourage respectful discussion and find helpful solutions.</p>
-    <button onclick="showSection('home')">Share a Post</button>
-  </div>
+<section class="card hidden" id="postBox">
+<h3>Share with the Community</h3>
+<textarea id="postText" rows="4" maxlength="500" placeholder="Write a message or discuss a community topic..."></textarea>
+<button id="publish">Publish Post</button>
+<p class="small">Please be respectful. Do not post private information.</p>
 </section>
 
-<section id="profile" class="section">
-  <div class="card">
-    <h3>My Community</h3>
-    <p>Welcome to Assam Youth Unity.</p>
-    <p class="small">Member profile and secure login will be added in a future version.</p>
-  </div>
+<section class="card">
+<h3>Community Feed</h3>
+<div id="feed">Login to see community posts.</div>
 </section>
-
 </main>
 
-<nav class="nav">
-  <button class="active" onclick="showSection('home',this)">⌂ Home</button>
-  <button onclick="showSection('districts',this)">♧ Districts</button>
-  <button onclick="showSection('help',this)">♡ Help</button>
-  <button onclick="showSection('profile',this)">◎ Profile</button>
-</nav>
+<script type="module">
+import {initializeApp}
+from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
 
-<footer>
-  ASSAM YOUTH UNITY<br>
-  One Youth. One Voice. One Unity.
-</footer>
+import {
+getAuth, createUserWithEmailAndPassword,
+signInWithEmailAndPassword, onAuthStateChanged,
+signOut, updateProfile
+} from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
 
-<script>
-function showSection(id,btn){
-  document.querySelectorAll('.section').forEach(s=>{
-    s.classList.remove('active');
-  });
-  document.getElementById(id).classList.add('active');
+import {
+getFirestore, collection, addDoc, query,
+orderBy, onSnapshot, serverTimestamp, deleteDoc, doc
+} from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
 
-  document.querySelectorAll('.nav button').forEach(b=>{
-    b.classList.remove('active');
-  });
-  if(btn) btn.classList.add('active');
-  else document.querySelector('.nav button').classList.add('active');
-  window.scrollTo(0,0);
+const firebaseConfig = {
+apiKey: "AIzaSyA-47w6juGisoq32VoQi4CsLD9dy7glTvI",
+authDomain: "assam-youth-unity.firebaseapp.com",
+projectId: "assam-youth-unity",
+storageBucket: "assam-youth-unity.firebasestorage.app",
+messagingSenderId: "649120193203",
+appId: "1:649120193203:web:579f7bb86e32f89580eec6"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+
+const $ = id => document.getElementById(id);
+let currentUser = null;
+let stopFeed = null;
+
+function showMessage(message){
+$("message").textContent = message;
 }
 
-function addPost(){
-  const district=document.getElementById('district').value;
-  const message=document.getElementById('message').value.trim();
+$("register").onclick = async () => {
+const name = $("name").value.trim();
+const email = $("email").value.trim();
+const password = $("password").value;
 
-  if(!district || !message){
-    alert('Please select a district and write your post.');
-    return;
-  }
-
-  const post=document.createElement('div');
-  post.className='post';
-
-  const title=document.createElement('b');
-  title.textContent='Community Member';
-
-  const meta=document.createElement('div');
-  meta.className='meta';
-  meta.textContent=district+' • Just now';
-
-  const content=document.createElement('p');
-  content.textContent=message;
-
-  const actions=document.createElement('div');
-  actions.className='actions';
-
-  const like=document.createElement('button');
-  like.textContent='♡ Like';
-  like.onclick=function(){likePost(like)};
-
-  actions.appendChild(like);
-  post.append(title,meta,content,actions);
-
-  document.getElementById('feed').prepend(post);
-  document.getElementById('message').value='';
-  alert('Demo post added!');
+if(!name || !email || !password){
+showMessage("Please fill nickname, email and password.");
+return;
+}
+if(password.length < 6){
+showMessage("Password must be at least 6 characters.");
+return;
 }
 
-function likePost(button){
-  if(button.dataset.liked==='yes'){
-    button.dataset.liked='no';
-    button.textContent='♡ Like';
-  }else{
-    button.dataset.liked='yes';
-    button.textContent='♥ Liked';
-  }
+try{
+const result = await createUserWithEmailAndPassword(auth,email,password);
+await updateProfile(result.user,{displayName:name});
+showMessage("Account created successfully!");
+}catch(error){
+showMessage(error.message);
+}
+};
+
+$("login").onclick = async () => {
+try{
+await signInWithEmailAndPassword(
+auth,$("email").value.trim(),$("password").value
+);
+showMessage("");
+}catch(error){
+showMessage(error.message);
+}
+};
+
+$("logout").onclick = () => signOut(auth);
+
+$("publish").onclick = async () => {
+const text = $("postText").value.trim();
+if(!text) return alert("Write something first.");
+if(text.length > 500) return alert("Maximum 500 characters.");
+
+$("publish").disabled = true;
+try{
+await addDoc(collection(db,"posts"),{
+uid:currentUser.uid,
+name:currentUser.displayName || "Community Member",
+text:text,
+createdAt:serverTimestamp()
+});
+$("postText").value = "";
+}catch(error){
+alert("Post failed: " + error.message);
+}
+$("publish").disabled = false;
+};
+
+function loadFeed(){
+if(stopFeed) stopFeed();
+
+const q = query(collection(db,"posts"),orderBy("createdAt","desc"));
+
+stopFeed = onSnapshot(q,snapshot=>{
+const feed = $("feed");
+feed.replaceChildren();
+
+if(snapshot.empty){
+feed.textContent = "No posts yet. Be the first to share!";
+return;
 }
 
-const districts=[
-'Baksa','Barpeta','Biswanath','Bongaigaon',
-'Cachar','Charaideo','Chirang','Darrang',
-'Dhemaji','Dhubri','Dibrugarh','Dima Hasao',
-'Goalpara','Golaghat','Hailakandi','Hojai',
-'Jorhat','Kamrup','Kamrup Metropolitan',
-'Karbi Anglong','Karimganj','Kokrajhar',
-'Lakhimpur','Majuli','Morigaon','Nagaon',
-'Nalbari','Sivasagar','Sonitpur','South Salmara-Mankachar',
-'Tamulpur','Tinsukia','Udalguri','West Karbi Anglong'
-];
+snapshot.forEach(item=>{
+const data = item.data();
+const post = document.createElement("div");
+post.className = "post";
 
-document.getElementById('districtList').innerHTML=
-districts.map(d=>'<div class="post"><b>'+d+
-'</b><div class="meta">District Community</div></div>').join('');
+const heading = document.createElement("strong");
+heading.textContent = data.name || "Community Member";
+
+const content = document.createElement("p");
+content.textContent = data.text || "";
+
+const date = document.createElement("div");
+date.className = "small";
+date.textContent = data.createdAt
+? data.createdAt.toDate().toLocaleString()
+: "Just now";
+
+post.append(heading,content,date);
+
+if(currentUser && currentUser.uid === data.uid){
+const del = document.createElement("button");
+del.className = "secondary";
+del.textContent = "Delete my post";
+del.onclick = async () => {
+if(confirm("Delete this post?")){
+try{
+await deleteDoc(doc(db,"posts",item.id));
+}catch(error){
+alert(error.message);
+}
+}
+};
+post.append(del);
+}
+feed.append(post);
+});
+},error=>{
+$("feed").textContent = "Could not load posts: " + error.message;
+});
+}
+
+onAuthStateChanged(auth,user=>{
+currentUser = user;
+
+$("authBox").classList.toggle("hidden",!!user);
+$("userBox").classList.toggle("hidden",!user);
+$("postBox").classList.toggle("hidden",!user);
+
+if(user){
+$("welcome").textContent = "Welcome, " + (user.displayName || "Member");
+loadFeed();
+}else{
+if(stopFeed) stopFeed();
+$("feed").textContent = "Please login to see community posts.";
+}
+});
 </script>
-
 </body>
 </html>
