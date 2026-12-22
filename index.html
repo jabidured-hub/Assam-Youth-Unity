@@ -223,26 +223,38 @@ showMessage(error.message);
 
 $("logout").onclick = () => signOut(auth);
 
+
 $("publish").onclick = async () => {
 const text = $("postText").value.trim();
+const district = $("districtGroup").value;
+
 if(!text) return alert("Write something first.");
 if(text.length > 500) return alert("Maximum 500 characters.");
 
-$("publish").disabled = true;
-try{
-await addDoc(collection(db,"posts"),{
-uid:currentUser.uid,
-  district: district,
-name:currentUser.displayName || "Community Member",
-text:text,
-createdAt:serverTimestamp()
-});
-$("postText").value = "";
-}catch(error){
-alert("Post failed: " + error.message);
+if(!district) {
+  return alert("Please save your district first.");
 }
+
+$("publish").disabled = true;
+
+try {
+  await addDoc(collection(db,"posts"), {
+    uid: currentUser.uid,
+    district: district,
+    name: currentUser.displayName || "Community Member",
+    text: text,
+    createdAt: serverTimestamp()
+  });
+
+  $("postText").value = "";
+
+} catch(error) {
+  alert("Post failed: " + error.message);
+}
+
 $("publish").disabled = false;
 };
+
 
 function loadFeed(){
 if(stopFeed) stopFeed();
