@@ -232,6 +232,7 @@ $("publish").disabled = true;
 try{
 await addDoc(collection(db,"posts"),{
 uid:currentUser.uid,
+  district: district,
 name:currentUser.displayName || "Community Member",
 text:text,
 createdAt:serverTimestamp()
@@ -246,7 +247,18 @@ $("publish").disabled = false;
 function loadFeed(){
 if(stopFeed) stopFeed();
 
-const q = query(collection(db,"posts"),orderBy("createdAt","desc"));
+const district = $("districtGroup").value;
+
+if (!district) {
+  $("feed").textContent = "Please save your district first.";
+  return;
+}
+
+const q = query(
+  collection(db,"posts"),
+  where("district", "==", district),
+  orderBy("createdAt", "desc")
+);
 
 stopFeed = onSnapshot(q,snapshot=>{
 const feed = $("feed");
@@ -306,9 +318,11 @@ $("userBox").classList.toggle("hidden",!user);
 $("postBox").classList.toggle("hidden",!user);
 
 if(user){
-  loadSavedDistrict(user);
-$("welcome").textContent = "Welcome, " + (user.displayName || "Member");
-loadFeed();
+  $("welcome").textContent = "Welcome, " + (user.displayName || "Member");
+
+  loadSavedDistrict(user).then(() => {
+    loadFeed();
+  });
 }else{
 if(stopFeed) stopFeed();
 $("feed").textContent = "Please login to see community posts.";
