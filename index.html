@@ -118,7 +118,7 @@ signOut, updateProfile
 
 import {
 getFirestore, collection, addDoc, query,
-orderBy, onSnapshot, serverTimestamp, deleteDoc, doc
+orderBy, onSnapshot, serverTimestamp, deleteDoc, doc, setDoc
 } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
 
 const firebaseConfig = {
@@ -164,7 +164,7 @@ $("saveDistrict").addEventListener("click", async function () {
       "Save failed: " + error.message;
   }
 });
-};
+
 function showMessage(message){
 $("message").textContent = message;
 }
