@@ -137,21 +137,18 @@ const db = getFirestore(app);
 const $ = id => document.getElementById(id);
 let currentUser = null;
 let stopFeed = null;
-$("saveDistrict").onclick = async () => {
-  if (!currentUser) {
-    alert("Please login first.");
-    return;
-  }
-
+$("saveDistrict").addEventListener("click", async function () {
   const district = $("districtGroup").value;
 
-  if (!district) {
-    alert("Please select your district.");
+  if (!currentUser) {
+    $("districtMessage").textContent = "Please login first.";
     return;
   }
 
-  const button = $("saveDistrict");
-  button.disabled = true;
+  if (!district) {
+    $("districtMessage").textContent = "Please select your district.";
+    return;
+  }
 
   try {
     await setDoc(doc(db, "users", currentUser.uid), {
@@ -164,10 +161,9 @@ $("saveDistrict").onclick = async () => {
 
   } catch (error) {
     $("districtMessage").textContent =
-      "Error: " + error.message;
+      "Save failed: " + error.message;
   }
-
-  button.disabled = false;
+});
 };
 function showMessage(message){
 $("message").textContent = message;
