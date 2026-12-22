@@ -164,7 +164,25 @@ $("saveDistrict").addEventListener("click", async function () {
       "Save failed: " + error.message;
   }
 });
+async function loadSavedDistrict(user) {
+  try {
+    const userRef = doc(db, "users", user.uid);
+    const userSnap = await getDoc(userRef);
 
+    if (userSnap.exists()) {
+      const data = userSnap.data();
+
+      if (data.district) {
+        $("districtGroup").value = data.district;
+        $("districtMessage").textContent =
+          "Your saved district: " + data.district;
+      }
+    }
+  } catch (error) {
+    $("districtMessage").textContent =
+      "Could not load district: " + error.message;
+  }
+}
 function showMessage(message){
 $("message").textContent = message;
 }
@@ -288,6 +306,7 @@ $("userBox").classList.toggle("hidden",!user);
 $("postBox").classList.toggle("hidden",!user);
 
 if(user){
+  loadSavedDistrict(user);
 $("welcome").textContent = "Welcome, " + (user.displayName || "Member");
 loadFeed();
 }else{
