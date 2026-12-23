@@ -91,7 +91,6 @@ button:disabled{opacity:.5}
 <h3 id="welcome">Welcome!</h3>
 <p>You are part of Assam Youth Unity.</p>
 <button id="logout" class="secondary">Logout</button>
-</section>
 <section class="card hidden" id="profileBox">
 <h3>👤 My Profile</h3>
 
@@ -100,6 +99,23 @@ button:disabled{opacity:.5}
 <p><strong>Email:</strong> <span id="profileEmail"></span></p>
 
 <p><strong>District:</strong> <span id="profileDistrict"></span></p>
+
+<hr>
+
+<h3>Edit Profile</h3>
+
+<input
+id="newProfileName"
+type="text"
+placeholder="Enter your new name"
+maxlength="40"
+>
+
+<button id="updateProfileBtn">
+Update Name
+</button>
+
+<p id="profileMessage"></p>
 
 </section>
 <section class="card hidden" id="postBox">
@@ -231,7 +247,37 @@ showMessage(error.message);
 };
 
 $("logout").onclick = () => signOut(auth);
+$("updateProfileBtn").onclick = async () => {
 
+  const newName = $("newProfileName").value.trim();
+
+  if (!newName) {
+    $("profileMessage").textContent = "Please enter your name.";
+    return;
+  }
+
+  if (newName.length > 40) {
+    $("profileMessage").textContent = "Name must be under 40 characters.";
+    return;
+  }
+
+  try {
+    await updateProfile(currentUser, {
+      displayName: newName
+    });
+
+    $("profileName").textContent = newName;
+    $("welcome").textContent = "Welcome, " + newName;
+    $("newProfileName").value = "";
+
+    $("profileMessage").textContent =
+      "Profile name updated successfully!";
+
+  } catch (error) {
+    $("profileMessage").textContent =
+      "Update failed: " + error.message;
+  }
+};
 
 $("publish").onclick = async () => {
 const text = $("postText").value.trim();
