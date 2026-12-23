@@ -334,11 +334,11 @@ $("feed").textContent = "Could not load posts: " + error.message;
 onAuthStateChanged(auth,user=>{
 currentUser = user;
 
+
 $("authBox").classList.toggle("hidden",!!user);
 $("userBox").classList.toggle("hidden",!user);
-  $("profileBox").classList.toggle("hidden",!user);
+$("profileBox").classList.toggle("hidden",!user);
 $("postBox").classList.toggle("hidden",!user);
-
 if(user){
   $("welcome").textContent = "Welcome, " + (user.displayName || "Member");
 
