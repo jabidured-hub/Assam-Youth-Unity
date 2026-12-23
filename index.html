@@ -92,7 +92,16 @@ button:disabled{opacity:.5}
 <p>You are part of Assam Youth Unity.</p>
 <button id="logout" class="secondary">Logout</button>
 </section>
+<section class="card hidden" id="profileBox">
+<h3>👤 My Profile</h3>
 
+<p><strong>Name:</strong> <span id="profileName"></span></p>
+
+<p><strong>Email:</strong> <span id="profileEmail"></span></p>
+
+<p><strong>District:</strong> <span id="profileDistrict"></span></p>
+
+</section>
 <section class="card hidden" id="postBox">
 <h3>Share with the Community</h3>
 <textarea id="postText" rows="4" maxlength="500" placeholder="Write a message or discuss a community topic..."></textarea>
@@ -327,14 +336,25 @@ currentUser = user;
 
 $("authBox").classList.toggle("hidden",!!user);
 $("userBox").classList.toggle("hidden",!user);
+  $("profileBox").classList.toggle("hidden",!user);
 $("postBox").classList.toggle("hidden",!user);
 
 if(user){
   $("welcome").textContent = "Welcome, " + (user.displayName || "Member");
 
   loadSavedDistrict(user).then(() => {
-    loadFeed();
-  });
+
+  $("profileName").textContent =
+    user.displayName || "Member";
+
+  $("profileEmail").textContent =
+    user.email || "Not available";
+
+  $("profileDistrict").textContent =
+    $("districtGroup").value || "Not set";
+
+  loadFeed();
+});
 }else{
 if(stopFeed) stopFeed();
 $("feed").textContent = "Please login to see community posts.";
