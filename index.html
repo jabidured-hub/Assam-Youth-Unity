@@ -133,6 +133,10 @@ button:disabled{opacity:.5}
   id="profilePhotoInput"
   accept="image/*"
 >
+  <button id="saveProfilePhotoBtn">
+  Save Profile Photo
+</button>
+<p id="photoMessage"></p>
 <p><strong>Name:</strong> <span id="profileName"></span></p>
 
 <p><strong>Email:</strong> <span id="profileEmail"></span></p>
@@ -210,6 +214,76 @@ let currentUser = null;
       `<img src="${imageURL}" alt="Profile Photo">`;
   }
 });
+  $("saveProfilePhotoBtn").onclick = async function(){
+
+  const file = $("profilePhotoInput").files[0];
+
+  if(!file){
+    $("photoMessage").textContent = "Please select a photo first.";
+    return;
+  }
+
+  if(!currentUser){
+    $("photoMessage").textContent = "Please login first.";
+    return;
+  }
+
+  try{
+    $("photoMessage").textContent = "Saving photo...";
+
+    const image = new Image();
+    const imageURL = URL.createObjectURL(file);
+
+    image.src = imageURL;
+    await image.decode();
+
+    const canvas = document.createElement("canvas");
+    const maxSize = 256;
+
+    let width = image.width;
+    let height = image.height;
+
+    if(width > height){
+      height = Math.round(height * maxSize / width);
+      width = maxSize;
+    }else{
+      width = Math.round(width * maxSize / height);
+      height = maxSize;
+    }
+
+    canvas.width = width;
+    canvas.height = height;
+
+    const ctx = canvas.getContext("2d");
+    ctx.drawImage(image, 0, 0, width, height);
+
+    const photoData = canvas.toDataURL("image/jpeg", 0.65);
+
+    URL.revokeObjectURL(imageURL);
+
+    if(photoData.length > 600000){
+      throw new Error("Photo is too large. Please choose another photo.");
+    }
+
+    await setDoc(
+      doc(db, "publicProfiles", currentUser.uid),
+      {
+        photoData: photoData,
+        updatedAt: serverTimestamp()
+      }
+    );
+
+    $("profileAvatar").innerHTML =
+      `<img src="${photoData}" alt="Profile Photo">`;
+
+    $("photoMessage").textContent =
+      "Profile photo saved successfully!";
+
+  }catch(error){
+    $("photoMessage").textContent =
+      "Save failed: " + error.message;
+  }
+};
 let stopFeed = null;
 $("saveDistrict").addEventListener("click", async function () {
   const district = $("districtGroup").value;
