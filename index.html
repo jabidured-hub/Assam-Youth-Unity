@@ -461,7 +461,7 @@ feed.textContent = "No posts yet. Be the first to share!";
 return;
 }
 
-snapshot.forEach(item=>{
+snapshot.forEach(async item=>{
 const data = item.data();
 const post = document.createElement("div");
 post.className = "post";
@@ -471,6 +471,31 @@ const name = data.name || "Community Member";
 const avatar = document.createElement("span");
 avatar.className = "post-avatar";
 avatar.textContent = name.charAt(0).toUpperCase();
+
+try {
+  const profileSnap = await getDoc(
+    doc(db, "publicProfiles", data.uid)
+  );
+
+  if(profileSnap.exists()){
+    const photoData = profileSnap.data().photoData;
+
+    if(photoData){
+      const img = document.createElement("img");
+      img.src = photoData;
+      img.alt = "Profile Photo";
+      img.style.width = "100%";
+      img.style.height = "100%";
+      img.style.borderRadius = "50%";
+      img.style.objectFit = "cover";
+
+      avatar.textContent = "";
+      avatar.appendChild(img);
+    }
+  }
+} catch(error) {
+  console.log("Profile photo load failed:", error);
+}
 
 const heading = document.createElement("strong");
 heading.textContent = name;
