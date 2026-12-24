@@ -35,6 +35,20 @@ button:disabled{opacity:.5}
   font-weight:bold;
   margin-bottom:12px;
   }
+  .post-avatar{
+  width:35px;
+  height:35px;
+  border-radius:50%;
+  background:#1455a0;
+  color:white;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  font-size:16px;
+  font-weight:bold;
+  margin-right:8px;
+  vertical-align:middle;
+  }
 </style>
 </head>
 <body>
@@ -357,8 +371,16 @@ const data = item.data();
 const post = document.createElement("div");
 post.className = "post";
 
+const name = data.name || "Community Member";
+
+const avatar = document.createElement("span");
+avatar.className = "post-avatar";
+avatar.textContent = name.charAt(0).toUpperCase();
+
 const heading = document.createElement("strong");
-heading.textContent = data.name || "Community Member";
+heading.textContent = name;
+
+heading.prepend(avatar);
 
 const content = document.createElement("p");
 content.textContent = data.text || "";
